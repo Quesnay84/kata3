@@ -4,6 +4,6 @@ import java.util.List;
 
 public record CastReport(MetaData metaData, List<CastMember> castMembers) {
     public static CastReport of(ParseResult result){
-        return new CastReport(MetaData.of(result), result.castMembers());
+        return new CastReport(MetaData.of(result), result.castMember());
     }
 }
