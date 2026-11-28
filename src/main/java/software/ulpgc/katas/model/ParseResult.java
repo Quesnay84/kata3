@@ -1,6 +1,0 @@
-package software.ulpgc.katas.model;
-
-import java.util.List;
-
-public record ParseResult(List<CastMember> castMember, int discarded) {
-}
