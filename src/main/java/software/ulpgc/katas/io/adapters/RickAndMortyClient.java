@@ -19,7 +19,7 @@ public class RickAndMortyClient {
         this.timeout = timeout;
     }
 
-    public String fatch() throws IOException, InterruptedException {
+    public String fetch() throws IOException, InterruptedException {
         return bodyof(client.send(request(), HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8)));
     }
 
@@ -31,4 +31,6 @@ public class RickAndMortyClient {
     private HttpRequest request() {
         return HttpRequest.newBuilder().uri(uri).timeout(timeout).GET().build();
     }
+
+
 }

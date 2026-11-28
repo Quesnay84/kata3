@@ -12,27 +12,27 @@ import java.util.stream.StreamSupport;
 
 public class JsonRickAndMortyDeserializer implements CastDeserializer {
     @Override
-    public List<CastSummary> deserialize(String s) {
+    public List<CastMember> deserialize(String s) {
         return deserialize(resultOf(new Gson().fromJson(s, JsonObject.class)));
     }
 
-    private String resultOf(JsonObject page) {
+    private JsonArray resultOf(JsonObject page) {
         if (page == null || page.has("result")) throw new JsonParseException("Error parsing JSON result");
-        return page.get("result").getAsString();
+        return page.getAsJsonArray("results");
 
 
     }
 
-    private List<CastSummary> deserialize(JsonArray page) {
+    private List<CastMember> deserialize(JsonArray page) {
         return StreamSupport.stream(page.spliterator(), false)
                 .map(this::deserialize).toList();
     }
 
-    private CastSummary deserialize(JsonElement page) {
-        return deserialize(new Gson().fromJson(page, JsonObject.class));
+    private CastMember deserialize(JsonElement page) {
+        return deserialize(new Gson().fromJson(page, CharacterDto.class));
     }
 
-    private CastMember deserialize(CharacterDto character ) {
+    private CastMember deserialize(CharacterDto character) {
         return new CastMember(character.name, Status.valueOf(character.status), character.species);
     }
 }
