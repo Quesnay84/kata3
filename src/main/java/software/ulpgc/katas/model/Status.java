@@ -1,7 +1,7 @@
 package software.ulpgc.katas.model;
 
 public enum Status {
-    Active,
+    Alive,
     Dead,
-    Unknown
+    unknown
 }
