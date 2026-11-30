@@ -1,6 +1,5 @@
 package software.ulpgc.katas;
 
-import com.google.gson.JsonParseException;
 import software.ulpgc.katas.io.adapters.GsonSummarySerializer;
 import software.ulpgc.katas.io.adapters.JsonRickAndMortyDeserializer;
 import software.ulpgc.katas.io.adapters.RickAndMortyClient;
